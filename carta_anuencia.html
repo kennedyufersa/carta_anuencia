@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Modelo — Carta de Anuência do Orientador</title>
+  <style>
+    @page { size: A4; margin: 2.5cm 2.5cm 2.5cm 3cm; }
+    body { font-family: "Times New Roman", serif; font-size: 12pt; line-height: 1.5; }
+    .cabecalho, .titulo { text-align: center; font-weight: bold; }
+    .titulo { text-transform: uppercase; }
+    .variaveis { border: 1px solid #777; padding: 16px; margin-bottom: 32px; background: #f7f7f7; font-family: Arial, sans-serif; font-size: 10pt; }
+    .variaveis h2 { margin: 0 0 12px; font-size: 12pt; }
+    .variaveis label { display: block; margin: 8px 0; }
+    .variaveis input, .variaveis select { box-sizing: border-box; width: 100%; padding: 4px; font: inherit; }
+    .botao-exportar { margin-top: 12px; padding: 8px 14px; border: 0; border-radius: 4px; background: #1261a0; color: #fff; cursor: pointer; font: inherit; }
+    .botao-exportar:hover { background: #0b4778; }
+    .cabecalho { line-height: 1.25; margin-bottom: 48px; }
+    .titulo { margin: 0 0 48px; line-height: 1.35; }
+    p { text-align: justify; margin: 0 0 20px; }
+    .linha-identificacao { text-align: left; }
+    .campo { font-weight: bold; }
+    .cidade-data { text-align: right; margin-top: 45px; margin-bottom: 45px; }
+    .assinatura { text-align: center; margin-left: 50%; }
+    @media print { .variaveis { display: none; } }
+  </style>
+</head>
+<body>
+  <section class="variaveis">
+    <h2>Variáveis do documento</h2>
+    <label>Nome do(a) orientador(a)<input data-variavel="orientador" value="[NOME COMPLETO DO(A) ORIENTADOR(A)]"></label>
+    <label>Gênero/função de quem orienta
+      <select data-variavel="funcaoOrientador"><option>orientador</option><option>orientadora</option></select>
+    </label>
+    <label>Nome do(a) discente<input data-variavel="discente" value="[NOME COMPLETO DO(A) DISCENTE]"></label>
+    <label>Gênero de quem cursa
+      <select data-variavel="generoDiscente"><option>aluno</option><option>aluna</option></select>
+    </label>
+    <label>Curso<input data-variavel="curso" value="[NOME DO CURSO]"></label>
+    <label>Título do trabalho<input data-variavel="titulo" value="[TÍTULO COMPLETO DO TCC]"></label>
+    <label>Data de defesa<input data-variavel="dataDefesa" value="[DD/MM/AAAA]"></label>
+    <label>Cidade<input data-variavel="cidade" value="[CIDADE]"></label>
+    <label>Data da carta<input data-variavel="dataCarta" value="[DIA] de [MÊS] de [ANO]"></label>
+    <button class="botao-exportar" type="button" onclick="window.print()">Exportar para PDF</button>
+  </section>
+
+  <div class="cabecalho">
+    MINISTÉRIO DA EDUCAÇÃO<br>
+    UNIVERSIDADE FEDERAL RURAL DO SEMI-ÁRIDO<br>
+    SISTEMA DE BIBLIOTECAS DA UFERSA
+  </div>
+
+  <div class="titulo">
+    CARTA DE ANUÊNCIA DO(A) <span class="campo" data-texto="funcaoOrientador">[ORIENTADOR / ORIENTADORA]</span> PARA A ENTREGA DA VERSÃO<br>
+    FINAL DO TRABALHO DE CONCLUSÃO DE CURSO – GRADUAÇÃO
+  </div>
+
+  <p>Ao Sistema de Bibliotecas da UFERSA.</p>
+
+  <p>Eu, <span class="campo" data-texto="orientador">[NOME COMPLETO DO(A) ORIENTADOR(A)]</span>, na qualidade de <span class="campo" data-texto="funcaoOrientador">[ORIENTADOR / ORIENTADORA]</span> de <span class="campo" data-texto="discente">[NOME COMPLETO DO(A) DISCENTE]</span>, <span class="campo" data-texto="generoDiscente">[ALUNO / ALUNA]</span> de graduação do curso de <span class="campo" data-texto="curso">[NOME DO CURSO]</span>, declaro que o Trabalho de Conclusão de Curso (TCC) foi corrigido de acordo com as recomendações da comissão examinadora e autorizo a entrega da versão final ao Sistema de Bibliotecas da UFERSA, para fins de divulgação em base de dados.</p>
+
+  <p class="linha-identificacao"><strong>Título do trabalho:</strong> <span data-texto="titulo">[TÍTULO COMPLETO DO TCC]</span></p>
+
+  <p><strong>Data de defesa:</strong> <span data-texto="dataDefesa">[DD/MM/AAAA]</span></p>
+
+  <p class="cidade-data"><span data-texto="cidade">[CIDADE]</span>, <span data-texto="dataCarta">[DIA] de [MÊS] de [ANO]</span>.</p>
+
+  <p class="assinatura">____________________________________<br>
+  Assinatura do(a) <span class="campo" data-texto="funcaoOrientador">[ORIENTADOR / ORIENTADORA]</span></p>
+  <script>
+    const atualizar = () => document.querySelectorAll('[data-texto]').forEach((destino) => {
+      destino.textContent = document.querySelector(`[data-variavel="${destino.dataset.texto}"]`).value;
+    });
+    document.querySelectorAll('[data-variavel]').forEach((campo) => {
+      campo.addEventListener('input', atualizar);
+      campo.addEventListener('change', atualizar);
+    });
+    atualizar();
+  </script>
+</body>
+</html>
